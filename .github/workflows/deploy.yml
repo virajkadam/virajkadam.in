@@ -36,6 +36,11 @@ jobs:
             ${{ runner.os }}-node-
 
       - name: Build (static export)
+        env:
+          # When deploying to GitHub Pages under the repository path (https://username.github.io/virajkadam.in/)
+          # set BASE_PATH so Next will emit assets under that path. If you're deploying to a custom domain
+          # (https://virajkadam.in) remove or clear this variable.
+          BASE_PATH: '/virajkadam.in'
         run: npm run build
 
       - name: Configure Pages
