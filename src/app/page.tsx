@@ -1,6 +1,8 @@
 import { Mail, Github, Code2, Cloud, Terminal, Package } from "lucide-react";
 import Image from "next/image";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export default function Home() {
   return (
     <div className="min-h-screen bg-white">
@@ -115,7 +117,7 @@ export default function Home() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
                 <div className="flex items-center gap-3 text-gray-600 p-3 bg-white rounded-lg border border-gray-200 h-20">
                   <Image
-                    src="/images/company-logos/kotak-mahindra-bank-logo.png"
+                    src={`${basePath}/images/company-logos/kotak-mahindra-bank-logo.png`}
                     alt="Kotak Mahindra Bank"
                     width={60}
                     height={60}
@@ -125,7 +127,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-center gap-3 text-gray-600 p-3 bg-white rounded-lg border border-gray-200 h-20">
                   <Image
-                    src="/images/company-logos/nitor-infotech-logo.webp"
+                    src={`${basePath}/images/company-logos/nitor-infotech-logo.webp`}
                     alt="Nitor Infotech"
                     width={60}
                     height={60}
@@ -135,7 +137,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-center gap-3 text-gray-600 p-3 bg-white rounded-lg border border-gray-200 h-20">
                   <Image
-                    src="/images/company-logos/clover-infotech-logo.png"
+                    src={`${basePath}/images/company-logos/clover-infotech-logo.png`}
                     alt="Clover Infotech"
                     width={60}
                     height={60}
@@ -145,7 +147,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-center gap-3 text-gray-600 p-3 bg-white rounded-lg border border-gray-200 h-20">
                   <Image
-                    src="/images/company-logos/infodeal-technologies-logo.png"
+                    src={`${basePath}/images/company-logos/infodeal-technologies-logo.png`}
                     alt="Infodeal Technologies"
                     width={60}
                     height={60}
@@ -157,7 +159,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-center gap-3 text-gray-600 p-3 bg-white rounded-lg border border-gray-200 h-20">
                   <Image
-                    src="/images/company-logos/os3-infotech-logo.png"
+                    src={`${basePath}/images/company-logos/os3-infotech-logo.png`}
                     alt="OS3 Infotech"
                     width={60}
                     height={60}
