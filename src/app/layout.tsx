@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export const metadata: Metadata = {
   title: "Viraj Kadam | Viraj Kadam Software Developer | Contact Viraj Kadam | hiVirajKadam",
   description: "Viraj Kadam is an Technology Lead, Passionate Learner & Educator",
@@ -32,8 +34,8 @@ export const metadata: Metadata = {
     canonical: "https://virajkadam.in/index.html",
   },
   icons: {
-    icon: "/icons/favicon.ico",
-    apple: "/icons/apple-touch-icon.png",
+    icon: `${basePath}/icons/favicon.ico`,
+    apple: `${basePath}/icons/apple-touch-icon.png`,
   },
   other: {
     "revisit-after": "7 days",
@@ -59,8 +61,8 @@ export default function RootLayout({
         <link rel="shortlink" href="https://virajkadam.in/" />
         
         {/* Favicon */}
-        <link rel="icon" href="/icons/favicon.ico" />
-        <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+        <link rel="icon" href={`${basePath}/icons/favicon.ico`} />
+        <link rel="apple-touch-icon" href={`${basePath}/icons/apple-touch-icon.png`} />
         
         {/* Open Graph Additional */}
         <meta property="og:image:alt" content="Viraj Kadam Image" />
