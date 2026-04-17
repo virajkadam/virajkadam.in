@@ -3,7 +3,18 @@ import { appendFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import lighthouse from 'lighthouse';
+import perfConfig from 'lighthouse/core/config/perf-config.js';
+import {
+  screenEmulationMetrics,
+  userAgents,
+} from 'lighthouse/core/config/constants.js';
 import { launch as launchChrome } from 'chrome-launcher';
+
+const MOBILE_THROTTLING = {
+  rttMs: 150,
+  throughputKbps: 1600,
+  cpuSlowdownMultiplier: 4,
+};
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = __dirname;
@@ -59,12 +70,23 @@ async function runLighthouseAudit(url) {
     chromeFlags: ['--headless', '--no-sandbox', '--disable-gpu'],
   });
   try {
-    const runnerResult = await lighthouse(url, {
-      logLevel: 'error',
-      output: 'json',
-      onlyCategories: ['performance'],
-      port: chrome.port,
-    });
+    const runnerResult = await lighthouse(
+      url,
+      {
+        logLevel: 'error',
+        output: 'json',
+        port: chrome.port,
+        formFactor: 'mobile',
+        screenEmulation: {
+          ...screenEmulationMetrics.mobile,
+          mobile: true,
+        },
+        emulatedUserAgent: userAgents.mobile,
+        throttlingMethod: 'devtools',
+        throttling: MOBILE_THROTTLING,
+      },
+      perfConfig,
+    );
     return runnerResult.lhr;
   } finally {
     await chrome.kill();
